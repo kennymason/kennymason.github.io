@@ -4,6 +4,7 @@
 import { useState, Fragment } from 'react';
 import './Projects.css';
 import Modal from './Modal.jsx';
+import CodeRainLogo from './CodeRainLogo.jsx';
 
 export default function Projects({ projects, category = "all", jokerStage, onCatchJoker }){
   const [selectedProject, setSelectedProject] = useState(null);
@@ -51,7 +52,7 @@ export default function Projects({ projects, category = "all", jokerStage, onCat
               >
                 <div className="card-content">
                   <div className='card-type'>{ project.type }</div>
-                  <img className="card-image" src={ project.logo }/>
+                  {project.codeRain ? <CodeRainLogo src={project.logo} /> : <img className="card-image" src={project.logo} />}
                 </div>
                 <h3 className="card-title">{ project.title }</h3>
               </div>

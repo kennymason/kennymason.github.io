@@ -1,0 +1,22 @@
+.code-rain {
+  display: grid;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 6px 6px 0 0;
+  background: var(--bg-color);
+}
+
+/* Put both layers in the same grid cell */
+.code-rain > * {
+  grid-area: 1 / 1;
+}
+
+.code-rain canvas {
+  width: 100%;
+}
+
+.code-rain img {
+  width: 65%;
+  place-self: center;
+  opacity: 0.6;
+}

@@ -17,7 +17,7 @@ export const projects = [
     links: {
       github: "https://github.com/kennymason/fen-sight",
     },
-    priority: 5
+    priority: 10
   },
   {
     id: 2,
@@ -105,5 +105,87 @@ export const projects = [
       github: "https://github.com/kennymason/st-elmos-fire",
     },
     priority: 6
-  }
+  },
+  // NOTE: `team` and `role` are new optional fields. Your project component
+  // needs a small update to render them (e.g., a "Built with" line and a
+  // "My role" list). If you'd rather not touch the component, the summaries
+  // already credit the team, so you can delete those two fields.
+
+  {
+    id: 7,
+    title: "Speech BCI Decoding",
+    category: "ai",
+    type: "Research Project",
+    description: "When Language Models Overrule the Brain",
+    summary: "A research project on speech brain-computer interfaces, which decode attempted speech from electrodes implanted in the brain. These systems use a neural network to predict phonemes and a language model to turn them into text, but a strong language model can also produce fluent sentences the user never tried to say. Using a public dataset from a participant with ALS, our team measured how often language models override the neural evidence, whether simulated decoder errors can stand in for real ones, and how decoding holds up as electrodes fail. Built as a team of four for CS 584 (Natural Language Processing) at Stevens.",
+    team: ["Charlie Fechtig", "Smit Desai", "Ivan Nilsen"],
+    role: [
+      "Built the evaluation suite that measures LM override: phoneme drift, helped/hurt rates, and GPT-2 fluency gain with bootstrap confidence intervals.",
+      "Showed that across 4 n-gram and LLM (OPT-6.7B) decoders, all changed ~8.5% of phonemes, but the strongest made 7% of outputs worse vs. 43% for the weakest.",
+      "Built a simulator of RNN speech-decoder outputs and used ablations to find why simulated outputs had ~2x the real word error rate, cutting the gap by 85%.",
+    ],
+    logo: "/projects/speech-bci/brain.svg",
+    codeRain: true,
+    images: [
+      "/projects/speech-bci/simulator_diagram.png",
+      "/projects/speech-bci/override_helped_hurt.png",
+      "/projects/speech-bci/exp3_wer_by_variant.png",
+      "/projects/speech-bci/exp3_wer_by_confidence.png",
+    ],
+    tags: ["NLP", "LLMs", "Brain-Computer Interfaces", "PyTorch", "Hugging Face", "Evaluation"],
+    links: {
+      github: "https://github.com/[OWNER]/[REPO]",
+    },
+    priority: 15
+  },
+  {
+    id: 8,
+    title: "Traffic Volume Forecasting",
+    category: "ai",
+    type: "ML Model",
+    description: "Human Routine vs. Environmental Variability",
+    summary: "Is traffic driven more by human routine or by weather and holidays? This project merges six years of hourly traffic counts from westbound I-94 in Minneapolis-St. Paul with NOAA climate records, engineering time, holiday, and weather features (including timezone alignment and nearest-time joins to fill gaps). Random Forest, MLP, CART, and kNN models were compared on a chronological train/test split, with Random Forest and MLP both reaching R² 0.96. Feature and permutation importance show that daily routine dominates prediction, while weather mostly matters during extreme events, which is also where the largest errors occur.",
+    logo: "/projects/traffic-forecasting/logo.png",
+    images: [
+      "/projects/traffic-forecasting/RF_SHAP.png",
+      "/projects/traffic-forecasting/rf-feature-importance.png",
+      "/projects/traffic-forecasting/Prediction_Error_by_Day.png",
+      "/projects/traffic-forecasting/actual_v_predicted_over_time.png",
+      "/projects/traffic-forecasting/residuals_predicted_composite.png",
+    ],
+    tags: ["Machine Learning", "Python", "scikit-learn", "Feature Engineering", "Time Series", "Regression"],
+    links: {
+      github: "https://github.com/kennymason/[REPO]",
+    },
+    priority: 8
+  },{
+    id: 9,
+    title: "MLB Fan Sentiment",
+    category: "ai",
+    type: "NLP Analysis",
+    description: "Do Fan Reactions Track Team Performance?",
+    summary: "Does fan sentiment on Reddit reflect how MLB teams actually perform? This project analyzed about 375,000 posts and comments from the subreddits of the four best and four worst teams of the 2025 season, paired with game-by-game results. General-purpose sentiment tools misread how fans talk (\"filthy\" is praise, \"washed\" is an insult), so sentiment was scored by combining VADER with a custom 272-term baseball lexicon and a TF-IDF context signal. Sentiment was higher on win days than loss days for all eight teams, and it tracked the last five games (r = 0.17 to 0.41, significant for every team) far more closely than the season record. Even so, performance explained at most about 20% of the variation in sentiment, so fan mood is best read as a real-time perception signal shaped by expectations and team identity, not as a performance metric. Built as a team of four.",
+    team: ["Charles Booth", "Andrea Giraldo-Puerta", "Molly Prins"],
+    role: [
+      "Collected Reddit posts and comments for 8 team subreddits from Arctic Shift exports, after Reddit's rate limits ruled out direct scraping.",
+      "Built a sampling and cleaning pipeline that capped each team at 2,500 posts and 50,000 comments, sampled proportionally by calendar week to avoid bias toward high-traffic fanbases and moments, and cleaned both the Reddit data and Baseball-Reference game logs.",
+      "Built a 272-term baseball and Reddit-slang sentiment lexicon (\"he's him,\" \"joever,\" \"bullpen meltdown\") on VADER's scale, with phrase matching before token scoring and a second pass from corpus frequency analysis.",
+    ],
+    logo: "/projects/mlb-sentiment/logo.png",
+    images: [
+      "/projects/mlb-sentiment/fig4_recent_performance.png",
+      "/projects/mlb-sentiment/fig3_wins_vs_losses.png",
+      "/projects/mlb-sentiment/fig6b_alignment_vs_reactivity.png",
+      "/projects/mlb-sentiment/fig1_sentiment_over_time.png",
+    ],
+    tags: ["NLP", "Sentiment Analysis", "Python", "Data Pipelines", "Statistics"],
+    links: {
+      github: "https://github.com/[OWNER]/[REPO]",
+    },
+    priority: 7
+  },
+
+  // Optional: refreshed FENSight summary with results. Replace the
+  // `summary` field in your existing entry (id: 1) with this one.
+  // summary: "FENSight converts 2D chessboard images into Forsyth-Edwards Notation (FEN), so a position can go straight into a chess engine or analysis tool. A convolutional neural network built in PyTorch classifies each of the 64 squares into one of 13 classes (six pieces in each color, plus empty), reaching 99.8% accuracy on 640 held-out images across a variety of board themes and piece styles. To understand what the model learned, its 128-dimensional embeddings were analyzed with PCA, LDA, and Bhattacharyya distances, which showed that the main failure mode is confusing similar-shaped pieces of the same color.",
 ];

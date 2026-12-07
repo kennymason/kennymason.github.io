@@ -17,7 +17,7 @@ export const degrees = [
     major: "Machine Learning",
     degree: "Master of Science",
     dates: [new Date(2025, 0, 1), new Date(2026, 11, 22)],
-    status: 'Expected 2026',
+    status: 'Complete',
     school: "Stevens Institute of Technology",
     location: "Hoboken, NJ",
     gpa: 3.88,
