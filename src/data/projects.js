@@ -118,7 +118,7 @@ export const projects = [
     category: "ai",
     type: "Research Project",
     description: "When Language Models Overrule the Brain",
-    summary: "A research project on speech brain-computer interfaces, which decode attempted speech from electrodes implanted in the brain. These systems use a neural network to predict phonemes and a language model to turn them into text, but a strong language model can also produce fluent sentences the user never tried to say. Using a public dataset from a participant with ALS, our team measured how often language models override the neural evidence, whether simulated decoder errors can stand in for real ones, and how decoding holds up as electrodes fail. Built as a team of four for CS 584 (Natural Language Processing) at Stevens.",
+    summary: "A research project on speech brain-computer interfaces, which decode attempted speech from electrodes implanted in the brain. These systems use a neural network to predict phonemes and a language model to turn them into text, but a strong language model can also produce fluent sentences the user never tried to say. Using a public dataset from a participant with ALS, our team measured how often language models override the neural evidence, whether simulated decoder errors can stand in for real ones, and how decoding holds up as electrodes fail. Built as a team of four.",
     team: ["Charlie Fechtig", "Smit Desai", "Ivan Nilsen"],
     role: [
       "Built the evaluation suite that measures LM override: phoneme drift, helped/hurt rates, and GPT-2 fluency gain with bootstrap confidence intervals.",
