@@ -41,6 +41,7 @@
   flex-direction: row;
   justify-content: right;
   align-items: center;
+  gap: 24px;
   margin-left: auto;
 }
 .modal-button {

@@ -103,9 +103,21 @@ export default function Modal({ project, jokerStage, onCatchJoker = () => {} }){
           <div className="modal-subtitle">{project.description}</div>
         </div>
         <div className="modal-links">
+          {project.links.paper && (
+            <a
+              className="modal-button fa fa-file-pdf"
+              href={project.links.paper}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Read the paper"
+              title="Read the paper"
+            ></a>
+          )}
           {jokerHere
             ? <img src="/chess-cards/joker-piece-head.png" className="modal-joker" alt="" onClick={catchModalJoker}/>
-            : <a className="modal-button fa fa-github-square" href={project.links.github}></a>
+            : project.links.github && (
+                <a className="modal-button fa fa-github-square" href={project.links.github}></a>
+              )
           }
         </div>
       </div>
@@ -120,6 +132,16 @@ export default function Modal({ project, jokerStage, onCatchJoker = () => {} }){
               <div key={i} className='modal-tag'>{tag}</div>
             ))}
           </div>
+          {project.links.paper && (
+            <a
+              className="modal-button mobile-btn fa fa-file-pdf"
+              href={project.links.paper}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Read the paper"
+              title="Read the paper"
+            ></a>
+          )}
           <a className="modal-button mobile-btn fa fa-github-square" href={project.links.github}></a>
         </div>
         <div className='modal-content-right'>

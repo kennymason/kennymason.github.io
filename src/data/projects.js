@@ -6,6 +6,7 @@ export const projects = [
     type: "ML Model",
     description: "Chessboard Image to FEN Converter",
     summary: "FENSight is an intelligent tool that converts 2D chessboard images into Forsyth-Edwards Notation (FEN). At its core, a convolutional neural network trained to accurately identify chess pieces of any color or style, analyzing each square individually. Once classified, the program generates the corresponding FEN string, enabling seamless integration with chess engines, analysis tools, and digital chess applications.",
+    // summary: "FENSight converts 2D chessboard images into Forsyth-Edwards Notation (FEN), so a position can go straight into a chess engine or analysis tool. A convolutional neural network built in PyTorch classifies each of the 64 squares into one of 13 classes (six pieces in each color, plus empty), reaching 99.8% accuracy on 640 held-out images across a variety of board themes and piece styles. To understand what the model learned, its 128-dimensional embeddings were analyzed with PCA, LDA, and Bhattacharyya distances, which showed that the main failure mode is confusing similar-shaped pieces of the same color.",
     logo: "/projects/fensight/logo.png",
     images: [
       "/projects/fensight/LDA_3D.png",
@@ -134,7 +135,7 @@ export const projects = [
     ],
     tags: ["NLP", "LLMs", "Brain-Computer Interfaces", "PyTorch", "Hugging Face", "Evaluation"],
     links: {
-      github: "https://github.com/[OWNER]/[REPO]",
+      // github: "https://github.com/[OWNER]/[REPO]",
     },
     priority: 15
   },
@@ -155,7 +156,7 @@ export const projects = [
     ],
     tags: ["Machine Learning", "Python", "scikit-learn", "Feature Engineering", "Time Series", "Regression"],
     links: {
-      github: "https://github.com/kennymason/[REPO]",
+      // github: "https://github.com/kennymason/[REPO]",
     },
     priority: 8
   },{
@@ -180,12 +181,8 @@ export const projects = [
     ],
     tags: ["NLP", "Sentiment Analysis", "Python", "Data Pipelines", "Statistics"],
     links: {
-      github: "https://github.com/[OWNER]/[REPO]",
+      paper: "/projects/mlb-sentiment/MLB_Sentiment_Report.pdf",
     },
     priority: 7
   },
-
-  // Optional: refreshed FENSight summary with results. Replace the
-  // `summary` field in your existing entry (id: 1) with this one.
-  // summary: "FENSight converts 2D chessboard images into Forsyth-Edwards Notation (FEN), so a position can go straight into a chess engine or analysis tool. A convolutional neural network built in PyTorch classifies each of the 64 squares into one of 13 classes (six pieces in each color, plus empty), reaching 99.8% accuracy on 640 held-out images across a variety of board themes and piece styles. To understand what the model learned, its 128-dimensional embeddings were analyzed with PCA, LDA, and Bhattacharyya distances, which showed that the main failure mode is confusing similar-shaped pieces of the same color.",
 ];
